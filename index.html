@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Character Formatting Quiz</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f2f2f2;
+padding:20px;
+}
+
+.box{
+background:white;
+max-width:800px;
+margin:auto;
+padding:25px;
+border-radius:10px;
+}
+
+.option{
+margin:12px;
+}
+
+button{
+padding:10px 20px;
+margin:10px;
+cursor:pointer;
+}
+
+.correct{
+color:green;
+font-weight:bold;
+}
+
+.wrong{
+color:red;
+font-weight:bold;
+}
+
+.summary{
+border:1px solid #aaa;
+margin:10px;
+padding:10px;
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="box">
+
+
+<div id="quiz"></div>
+
+
+<button id="submitBtn" onclick="submitAnswer()">
+Submit Answer
+</button>
+
+
+<button id="nextBtn" onclick="nextQuestion()" style="display:none">
+Next Question
+</button>
+
+
+<div id="result"></div>
+
+
+</div>
+
+
+
+<script>
+
+
+const questions=[
+
+{
+q:"Which shortcut key makes selected text Bold?",
+o:["Ctrl+B","Ctrl+I","Ctrl+U","Ctrl+T"],
+a:0,
+e:"Ctrl+B toggles bold on and off. Remember B = Bold."
+},
+
+
+{
+q:"A bank officer wants to write ₹1,00,000 with the old price shown as cancelled. Which feature should she use?",
+o:["Superscript","Strikethrough","Underline","Highlight"],
+a:1,
+e:"Strikethrough draws a line through text, commonly used to show old prices or deleted content."
+},
+
+
+{
+q:"What does 'Format Painter' do?",
+o:[
+"Changes paragraph alignment",
+"Copies text formatting from one place to another",
+"Opens the Format menu",
+"Paints a border around text"
+],
+a:1,
+e:"Format Painter copies font, size, color, bold/italic settings and applies them to selected text."
+},
+
+
+{
+q:"The shortcut Ctrl+Space does which of the following?",
+o:[
+"Adds a space character",
+"Clears all character formatting",
+"Opens the Spacing dialog",
+"Pastes text"
+],
+a:1,
+e:"Ctrl+Space removes all manually applied formatting and returns text to the document's default style."
+},
+
+
+{
+q:"In Microsoft Word, font size is measured in:",
+o:["Pixels","Millimetres","Points","Inches"],
+a:2,
+e:"Font size in Word is measured in points. 1 point = 1/72 of an inch. Standard body text is 10–12 points"
+},
+
+
+{
+q:"Which keyboard shortcut cycles text through UPPERCASE, lowercase, and Title Case?",
+o:["Ctrl+Shift+C","Shift+F3","Ctrl+F3","Alt+Shift+T"],
+a:1,
+e:"Shift+F3 cycles through text case options: Sentence case, lowercase, UPPERCASE, Capitalize Each Word, tOGGLE cASE"
+},
+
+
+{
+q:"A student accidentally pastes text from a website and it appears in a different font and color. What is the BEST way to fix this?",
+o:[
+"Press Ctrl+Z and retype",
+"Press Ctrl+Space to clear formatting",
+"Delete and retype",
+"Change the font manually"
+],
+a:1,
+e:"Ctrl+Space removes all character formatting, returning text to the default Normal style font and size."
+},
+
+
+{
+q:"Which feature would you use to write H₂O (water formula) correctly in Word?",
+o:["Strikethrough","Superscript","Subscript","Small Caps"],
+a:2,
+e:"The '2' in H₂O sits below the baseline, which is subscript formatting. Use Format → Font or Ctrl+= shortcut."
+},
+
+
+{
+q:"To apply Format Painter to multiple text selections without clicking it each time, you should:",
+o:[
+"Click Format Painter once",
+"Double-click Format Painter",
+"Right-click Format Painter",
+"Triple-click the text"
+],
+a:1,
+e:"Double-clicking Format Painter keeps it active so you can apply the same formatting to multiple selections. Press Esc to deactivate."
+},
+
+
+{
+q:"Which of the following is NOT a text effect available in Microsoft Word Font dialog?",
+o:["Shadow","Emboss","3D Rotate","Outline"],
+a:2,
+e:"3D Rotate is an effect for shapes and images, not a text formatting option in the Font dialog. Shadow, Emboss, and Outline are valid text effects."
+},
+
+
+{
+q:"Priya is making an Annual Report for her Ahmedabad fintech company. She wants the company name in the header to always appear in CAPITAL LETTERS regardless of how she types it. Which feature should she use?",
+o:["Bold","All Caps","Uppercase typing","Strike through"],
+a:1,
+e:"All Caps (in Font dialog → Effects → All caps) displays text in capitals without changing the actual characters stored."
+},
+
+
+{
+q:"What is the minimum standard body text size recommended for professional documents?",
+o:["8 points","10 points","11-12 points","16 points"],
+a:2,
+e:"For comfortable reading, professional documents use 11pt or 12pt body text. Smaller sizes strain the eye; larger sizes waste paper."
+},
+
+
+{
+q:"The 'Highlighting' feature in Word is most similar to:",
+o:[
+"Using a colored pen to underline text",
+"Using a physical highlighter marker on paper",
+"Changing the background page color",
+"Adding a border to text"
+],
+a:1,
+e:"Text highlighting in Word mimics the effect of a physical highlighter. It draws attention to specific words without changing the text itself."
+},
+
+
+{
+q:"Rajesh types a letter and wants the account number 'ACC-2024-001' to stand out with a yellow background. Which feature should he use?",
+o:[
+"Font Color",
+"Text Highlight Color",
+"Page Color",
+"Shading"
+],
+a:1,
+e:"Text Highlight Color applies a colored background only behind the selected text, like a highlighter. Page Color affects the entire page background."
+},
+
+
+{
+q:"Which font is considered most professional for business documents?",
+o:["Comic Sans","Arial or Calibri","Wingdings","Papyrus"],
+a:1,
+e:"Arial and Calibri are clean, modern, highly readable fonts standard in professional business communication. Comic Sans and decorative fonts are inappropriate for formal documents"
+},
+
+
+{
+q:"What happens when you press Ctrl+Shift+> ?",
+o:[
+"Font size decreases",
+"Font size increases",
+"Font changes",
+"Nothing"
+],
+a:1,
+e:"Ctrl+Shift+> increases the font size by the next standard size. Ctrl+Shift+< decreases it."
+},
+
+
+{
+q:"Which tab on the Ribbon contains the Font group?",
+o:["Insert","Layout","Home","View"],
+a:2,
+e:"The Font group (Bold, Italic, Font name, size, etc.) is on the Home tab, first tab visible on the Ribbon."
+},
+
+
+{
+q:"A student wants to keep the formatting of copied text but paste only the text without formatting. Which paste option should she choose?",
+o:[
+"Ctrl+V",
+"Ctrl+Shift+V or Paste Special → Keep Text Only",
+"Ctrl+X",
+"Right-click → Paste"
+],
+a:1,
+e:"When text is copied from websites or other documents, Paste Special → Keep Text Only removes all external formatting and uses the document's own style."
+},
+
+
+{
+q:"In a fintech report, a student needs to write the footnote reference as a superscript number (like ¹ or ²). Which formatting applies?",
+o:["Subscript","Bold","Superscript","Underline"],
+a:2,
+e:"Superscript formatting raises the number above the baseline, commonly used for footnote markers, mathematical powers, and ordinal numbers (1st, 2nd)."
+},
+
+
+{
+q:"What is 'point' in the context of font size?",
+o:[
+"A full stop",
+"A unit of measurement equal to 1/72 inch",
+"A type of font family",
+"A paragraph marker"
+],
+a:1,
+e:"Typography measures font size in points. 1 point = 1/72 inch. Standard print uses 12pt body text. Display text (headings, titles) uses 16pt–36pt."
+}
+
+];
+
+
+let current=0;
+
+let answers=[];
+
+
+
+function loadQuestion(){
+
+
+let q=questions[current];
+
+
+let html=
+"<h2>Q"+(current+1)+". "+q.q+"</h2>";
+
+
+for(let i=0;i<q.o.length;i++){
+
+html+=
+`
+<div class="option">
+
+<input type="radio" name="ans" value="${i}">
+
+${String.fromCharCode(65+i)}) ${q.o[i]}
+
+</div>
+`;
+
+}
+
+
+html+=`<div id="feedback"></div>`;
+
+
+document.getElementById("quiz").innerHTML=html;
+
+
+}
+
+
+
+
+function submitAnswer(){
+
+
+let selected=document.querySelector(
+'input[name="ans"]:checked'
+);
+
+
+if(!selected){
+
+alert("Select answer first");
+
+return;
+
+}
+
+
+let choice=parseInt(selected.value);
+
+
+let q=questions[current];
+
+
+answers.push({
+
+question:q.q,
+selected:q.o[choice],
+correct:q.o[q.a],
+status:choice==q.a,
+explanation:q.e
+
+});
+
+
+
+document.getElementById("feedback").innerHTML=
+
+`
+<h3 class="${choice==q.a?'correct':'wrong'}">
+
+${choice==q.a?'Correct':'Wrong'}
+
+</h3>
+
+<b>Correct Answer:</b>
+${q.o[q.a]}
+
+<br><br>
+
+<b>Explanation:</b>
+${q.e}
+
+`;
+
+
+
+document.querySelectorAll(
+'input[name="ans"]'
+)
+.forEach(x=>x.disabled=true);
+
+
+
+document.getElementById("submitBtn").style.display="none";
+
+document.getElementById("nextBtn").style.display="inline";
+
+
+}
+
+
+
+
+function nextQuestion(){
+
+
+current++;
+
+
+if(current < questions.length){
+
+loadQuestion();
+
+document.getElementById("submitBtn").style.display="inline";
+
+document.getElementById("nextBtn").style.display="none";
+
+}
+
+else{
+
+showResult();
+
+}
+
+
+}
+
+
+
+
+function showResult(){
+
+
+document.getElementById("quiz").style.display="none";
+
+
+let correctCount = 0;
+
+
+// calculate score
+answers.forEach((x)=>{
+    if(x.status){
+        correctCount++;
+    }
+});
+
+
+
+let html = 
+`
+<h2>Final Result</h2>
+
+<h1>
+Score: ${correctCount}/${questions.length}
+</h1>
+
+<hr>
+
+`;
+
+
+
+answers.forEach((x,i)=>{
+
+
+html+=
+`
+<div class="summary">
+
+<b>Q${i+1}. ${x.question}</b>
+
+<br><br>
+
+Your Answer:
+
+<span class="${x.status?'correct':'wrong'}">
+
+${x.selected}
+
+</span>
+
+
+<br>
+
+
+Result:
+
+<span class="${x.status?'correct':'wrong'}">
+
+${x.status?'Correct':'Wrong'}
+
+</span>
+
+
+<br>
+
+
+Correct Answer:
+
+${x.correct}
+
+
+<br><br>
+
+
+Explanation:
+
+${x.explanation}
+
+
+</div>
+`;
+
+});
+
+
+
+document.getElementById("result").innerHTML=html;
+
+
+document.getElementById("result").style.display="block";
+
+
+document.getElementById("submitBtn").style.display="none";
+
+document.getElementById("nextBtn").style.display="none";
+
+
+}
+
+
+
+loadQuestion();
+
+
+</script>
+
+
+</body>
+</html>
